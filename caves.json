@@ -57,7 +57,8 @@
       "licence": "Licence: GNU GPL v3 (LICENSE in the survey data).",
       "features": {
         "directions": false
-      }
+      },
+      "media": []
     }
   ]
 }

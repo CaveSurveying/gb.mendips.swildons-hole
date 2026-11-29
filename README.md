@@ -201,6 +201,12 @@ changes on each sheet ([tools/pdfdiff](tools/pdfdiff/README.md)). Some things to
 - The Therion image is pinned to `6.4.0` so the survey renders the same
   until someone deliberately updates it.
 
+## Photos and 3D models
+
+Photos and LiDAR scans can be pinned to places in the cave, for the 3D view:
+see [`media/README.md`](media/README.md), and `python3 -m tools.media`, which
+adds them.
+
 ## History
 
 This repository was migrated from the `Swildons` folder of the
