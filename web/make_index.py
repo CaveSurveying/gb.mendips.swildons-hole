@@ -252,6 +252,17 @@ def main():
   footer {{ margin-top:56px; padding-top:20px; border-top:1px solid var(--line);
     color:var(--muted); font-size:13px; }}
   footer a {{ color:var(--accent); }}
+  .feature {{ display:grid; grid-template-columns:minmax(0, 1.5fr) minmax(0, 1fr); gap:24px; align-items:start; }}
+  .feature .shot {{ display:block; border:1px solid var(--line); border-radius:10px; overflow:hidden; background:#05070c; }}
+  .feature .shot img {{ display:block; width:100%; height:auto; }}
+  .feature h3 {{ margin:2px 0 8px; font-size:22px; font-weight:600; }}
+  .feature p {{ margin:0 0 12px; }}
+  .feature .note {{ color:var(--muted); font-size:14px; }}
+  .btn {{ display:inline-block; margin:4px 8px 0 0; padding:10px 16px; border-radius:9px; background:var(--accent); color:#fff;
+    font-weight:600; text-decoration:none; }}
+  .btn:hover {{ filter:brightness(1.1); }}
+  .btn.alt {{ background:transparent; color:var(--accent); border:1px solid var(--accent); }}
+  @media (max-width:760px) {{ .feature {{ grid-template-columns:1fr; }} }}
   .notice {{ margin:14px 0 0; padding:10px 14px; border-left:3px solid #c08a2a;
     background:rgba(192,138,42,.1); border-radius:4px; }}
   .about {{ max-width:760px; }}
@@ -281,6 +292,21 @@ def main():
                    + (f" on {e(ref)}" if ref else "") + "</dd></div>")
     doc.append("</dl>")
 
+    # The 3D view (tools/model3d), if it was built: first, as in the other regions' pages,
+    # since it's the most useful way into the survey
+    if os.path.exists(os.path.join(OUT, "3d", "index.html")):
+        img = ('<a class="shot" href="3d/"><img src="3d/preview.png" alt="Swildons Hole in 3D beneath the ground"></a>'
+               if os.path.exists(os.path.join(OUT, "3d", "preview.png")) else "")
+        doc.append(f"""<h2>3D view</h2>
+<div class="feature">{img}
+  <div>
+    <h3>Explore Swildons Hole in 3D</h3>
+    <p>Every surveyed passage, coloured by altitude, beneath the Environment Agency&rsquo;s LIDAR ground with satellite imagery on it, so you can see what&rsquo;s on the surface above each passage. Passage walls come from the survey drawings, and photos are marked where they were taken. Pick two places in the cave to see the way between them.</p>
+    <p class="note">Drag to turn it, scroll or pinch to zoom. Once opened it works offline.</p>
+    <p><a class="btn" href="3d/">Open the 3D view</a> <a class="btn alt" href="3d/#plan=1">The drawn survey</a></p>
+  </div>
+</div>""")
+
     # what the survey is, and isn't (web/about.md)
     doc.append(f'<h2>About the survey</h2>\n<div class="about">{to_html(open(ABOUT, encoding="utf-8").read(), top=3)}</div>')
 
@@ -298,22 +324,6 @@ def main():
     </div>
   </div>""")
     doc.append("</div>")
-
-    # The 3D view (tools/model3d), if it was built
-    if os.path.exists(os.path.join(OUT, "3d", "index.html")):
-        thumb = ('<a class="thumb" href="3d/index.html"><img src="3d/preview.png" '
-                 'alt="The cave in 3D beneath the ground" loading="lazy"></a>'
-                 if os.path.exists(os.path.join(OUT, "3d", "preview.png")) else "")
-        doc.append(f"""<h2>In 3D</h2>\n<div class="grid">
-  <div class="card">
-    {thumb}
-    <div class="body">
-      <h3><a href="3d/index.html">The cave beneath the ground</a></h3>
-      <p>The survey in 3D under the Environment Agency&rsquo;s LIDAR ground surface and satellite imagery. Drag to turn it, scroll or pinch to zoom.</p>
-      <div class="size"><a href="3d/index.html">Open in the browser</a></div>
-    </div>
-  </div>
-</div>""")
 
     # The 2D map (tools/webmap), if it was built
     if os.path.exists(os.path.join(OUT, "map", "index.html")):
