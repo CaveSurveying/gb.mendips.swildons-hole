@@ -5,6 +5,8 @@
     {
       "id": "swildons",
       "name": "Swildons Hole",
+      "notice": "This survey has about 4.2 km of Swildons Hole&rsquo;s 9 km: nothing beyond Swildons 2, and past Sump 1 only Stanton&rsquo;s centreline from the 1950s and 60s. The routes are worked out by computer from the survey&rsquo;s centreline: they show which passages join, not how to get through them, and know nothing of the pitches, squeezes, climbs, water or digs on the way. <b>Cave with people who know the way</b>: <a href=\"https://newtocaving.com/\">New to Caving</a> will help you find a club. And <b>always leave a callout</b>: tell someone on the surface where you&rsquo;re going and when you&rsquo;ll be out, and if you&rsquo;re not back, to call 999, ask for the police, then cave rescue.",
+      "notice_short": "&#9888; Not a guide for a trip. Cave with a club, and leave a callout.",
       "short_name": "Swildons",
       "area": "Priddy, Mendip",
       "path": "3d",
