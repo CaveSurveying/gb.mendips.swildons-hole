@@ -1,2 +1,2 @@
-# The 3D view is built by cave-viewer, pinned to a release (v0.9.2: the merge commit, until the tag is pushed)
-cave-viewer @ git+https://github.com/CaveSurveying/cave-viewer@af31f47751e2b6355c561bec828b83ed8ec6dc81
+# The 3D view is built by cave-viewer, pinned to a release (v0.9.4: the merge commit, until the tag is pushed)
+cave-viewer @ git+https://github.com/CaveSurveying/cave-viewer@1c29d4745b59287001c94df879f6cc867f09d3b2
